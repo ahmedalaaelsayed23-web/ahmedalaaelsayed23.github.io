@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/images/390458c0-65ef-412b-8c09-eda643a5ec96.png">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+
+    <style>
+* {
+            font-family: Arial, sans-serif;
+}
+
+body {
+            display: flex;
+            min-height: 100vh;
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+            color: #2E7D32;
+            margin: 0;
+            padding: 0;
+            font-size: 12px;
+}
+
+        /* Sidebar */
+.sidebar {
+            width: 210px;
+            background: #fffefe;
+            padding: 17px 15px;
+}
+.sidebar .left img {
+            width: 200px;
+            height: 90px;
+            display: block;
+}
+
+.sidebar ul {
+            list-style: none;
+            padding: 0;
+}
+.sidebar li {
+    list-style: none;
+    margin-bottom: 10px;
+    width: 110%;
+}
+
+.sidebar-menu li a {
+    text-decoration: none;
+    color: #2e7d32;
+    font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 91%;
+    padding: 15px;
+
+    border-radius: 20px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.sidebar-menu li a:hover {
+    background-color: #A8E6A3;
+}
+
+.sidebar-menu li.active a {
+    background-color: #A8E6A3;
+}
+
+.sidebar li i {
+            color: black;
+}
+
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+            width: 100%;
+        }
+
+        /* Topbar */
+        .top-bar {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-bar i {
+            color: #000;
+            cursor: pointer;
+        }
+
+        .profile img {
+            width: 45px;
+            height: 45;
+            cursor: pointer;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            padding: 0 17px;
+            height: 30px;
+            border-radius: 30px;
+            background: #FFFFFF;
+            border: 1px solid #D9D9D9;
+            width: 240px;
+        }
+
+        .search i {
+            font-size: 14px;
+            color: #000000;
+            margin-right: 8px;
+        }
+
+        .search input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-size: 13px;
+        }
+
+        .search input::placeholder {
+            color: #2E7D32;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 18px;
+            height: 30px;
+            border-radius: 30px;
+            border: 1px solid #D9D9D9;
+            background: #FFFFFF;
+            color: #2E7D32;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        button img {
+            margin-right: 5px;
+            width: 19px;
+            height: 19;
+        }
+
+        .profile img {
+            width: 45px;
+            height: 45px;
+            vertical-align: middle;
+        }
+
+        i {
+            cursor: pointer;
+            color: #0a0a0a;
+        }
+
+        .top-icon {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            align-items: center;
+        }
+
+        span i {
+            margin-left: 3px;
+        }
+
+        /* Container */
+        .action-buttons {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Base Button */
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 25px;
+            border: none;
+            height: 35px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Icons */
+        .btn i {
+            font-size: 14px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: none;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #8fd18b, #5ec763);
+            color: white;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(94, 199, 99, 0.4);
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #74da82, #3cb371);
+            color: white;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(60, 179, 113, 0.4);
+        }
+
+        /* ### Delete #### */
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b, #e05c5c);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(224, 92, 92, 0.4);
+        }
+
+        /* Table */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        table {
+            width: 103%;
+            margin-top: 60px;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 17px;
+            overflow: hidden;
+            margin-left: -6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        th {
+            background: #8ad68a;
+            color: #2E7D32;
+            font-size: 14px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #d4d3d3;
+            font-size: 15px;
+            color: #333;
+        }
+
+        tbody tr {
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: #dfdfdf;
+            transition: 0.2s;
+            transform: translateY(-1px);
+            background: #dfdfdf;
+            position: relative;
+            z-index: 1;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f3f3f3;
+        }
+
+        /* Status */
+
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+            gap: 30px;
+        }
+
+        .flex-col {
+            min-width: 280px;
+}
+
+
+        th img {
+            cursor: pointer;
+            color: #0a0a0a;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+        }
+
+        th i {
+            cursor: pointer;
+            color: #000000;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+        }
+
+        th .th-text {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .table-wrapper {
+            flex: 1;
+        }
+
+        .status {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 70px;
+            height: 30px;
+            border-radius: 20px;
+            color: #000000;
+            font-size: 17px;
+        }
+
+        .status-select {
+            padding: 5px 10px;
+            border-radius: 15px;
+            border: 2px solid #ccc;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .break {
+            background: orange;
+        }
+
+        .shift {
+            background: #0b9912;
+        }
+
+        .apcent {
+            background: #f44336;
+        }
+
+        input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 50px;
+            width: 600px;
+            height: 550px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+
+        .profile-title {
+            font-size: 23px;
+            margin-left: 100px;
+            background: #ffffff;
+            padding: 10px 20px;
+            width: 300px;
+            border-left: 30px;
+            box-shadow: 0px 5px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-radius: 30px;
+
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .profile-title::after {
+            content: "";
+            width: 90px;
+            height: 5px;
+            background: linear-gradient(135deg, #8fd18b, #2E7D32);
+            display: block;
+            border-radius: 10px;
+        }
+
+        .modal-header h2 {
+            font-size: 30px;
+            position: absolute;          
+            top: 1px;
+            flex-direction: row;
+            color: #339b55;
+        }
+
+        .modal-header img {
+            width: 250px;
+            ;
+            height: 150px;
+            border-radius: 50%;
+            position: absolute;
+            right: 20px;
+            left: 400px;
+            top: 300px;
+            transform: translateY(-50%);
+
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        .profileForm {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-left: 20px;
+            margin-top: 80px;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2b2b2b;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #888888;
+            border-radius: 20px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            border-color: #2f8d34;
+            outline: none;
+            background-color: #f9fff9;
+
+        }
+
+        .form-group .message {
+            position: absolute;
+            left: 0;
+            bottom: -18px;
+        }
+
+        .form-group input:disabled {
+            background-color: #f5f5f5;
+            color: #1f1f1f;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 0.9fr 0.9fr;
+            gap: 7px;
+            justify-content: center;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /*  */
+        .btns {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .save-btn {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 25px 25px;
+            border-radius: 25px;
+            width: 150px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-left: 180px;
+        }
+
+        .save-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-7px);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 20px;
+            top: 67%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .toggle-password i {
+            width: 18px;
+            height: 18px;
+            top: 10%;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+        }
+
+        .toggle-conpassword {
+            position: absolute;
+            right: 19px;
+            top: 67%;
+            transform: translateY(-50%);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .toggle-conpassword i {
+            width: 19px;
+            height: 19px;
+            top: 20%;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+        }
+
+        .message {
+            min-height: 10px;
+            font-size: 12px;
+            margin-top: 2px;
+            color: red;
+        }
+
+        #warehouse {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #888888;
+            border-radius: 20px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            color: #333;
+            background: #fff;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        #warehouse:focus {
+            border-color: #2f8d34;
+            background-color: #f9fff9;
+        }
+
+        /* ================= GLOBAL MESSAGE ================= */
+        .global-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50px);
+            background: #2E7D32;
+            color: #fff;
+            padding: 18px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.9s ease;
+        }
+
+        .global-message.success {
+            background-color: #28a745;
+        }
+
+        .global-message.error {
+            background: #dc3545;
+        }
+
+        .global-message.hide {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px);
+        }
+
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 40%;
+            transform: translateX(-50%) translateY(-50px);
+            background: #2E7D32;
+            color: #fff;
+            padding: 18px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.9s ease;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-box.success {
+            background-color: #28a745;
+        }
+
+        .message-box.error {
+            background-color: #dc3545;
+        }
+
+        /* Overlay */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.35s ease;
+            z-index: 20000;
+        }
+
+        .confirm-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Box */
+.confirm-box {
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 25px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-40px) scale(0.85);
+            opacity: 0;
+            transition: 0.35s ease;
+}
+.confirm-overlay.show .confirm-box {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+}
+
+        /* Icon */
+.confirm-icon {
+            font-size: 45px;
+            color: #ff4d4f;
+            margin-bottom: 10px;
+}
+
+        /* Text */
+.confirm-box p {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0 20px;
+            line-height: 1.5;
+}
+
+        /* Buttons */
+.confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+}
+
+.confirm-actions button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+}
+
+        /* Cancel */
+.confirm-no {
+            background: #eee;
+            color: #333;
+        }
+
+        .confirm-no:hover {
+            background: #ddd;
+        }
+
+        /* Delete */
+        .confirm-yes {
+            background: linear-gradient(135deg, #ff6b6b, #e53935);
+            color: #fff;
+        }
+
+        .confirm-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(229, 57, 53, 0.4);
+}
+        .profile {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile img {
+            width: 50px;
+            cursor: pointer;
+            transition: transform 1s ease;
+        }
+
+        /* hover */
+        .profile img:hover {
+            transform: scale(1.5);
+        }
+
+        /* click */
+        .profile img:active {
+            transform: scale(1.5);
+        }
+
+        .profile-menu {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: 210px;
+            background: #f8f8f8;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 5px 17px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-menu hr {
+            border: none;
+            height: 1px;
+            background: #979696;
+            margin: 5px 15px;
+        }
+
+        .profile-menu::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            border-width: 0 10px 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent #EAEAEA transparent;
+        }
+
+        .profile-menu button {
+            border: none;
+            background: none;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        #accountBtn {
+            color: #4A90E2;
+        }
+
+        #logoutBtn {
+            color: #E35D5D;
+        }
+
+        .profile-menu button:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="left">
+                <img src="/images/WhatsApp Image 2025-12-09 at 12.21.19 AM.jpeg" alt="">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/pages/dashboard.html" class="nav-link "><i class="fa fa-home"></i> Home</a>
+                </li>
+            
+                <li><a href="/pages/Analysisrev.html" class="nav-link"><i class="fa-solid fa-file-arrow-down"></i>
+                        Reviews</a></li>
+            
+                <li ><a href="/pages/recycling.html" class="nav-link"><i class="fa fa-right-left"></i>
+                        Recycling Process</a>
+                </li>
+            
+                <li class="active"><a href="/pages/Employee.html" class="nav-link"><i class="fa fa-users"></i> Employee</a></li>
+            
+                <li><a href="/pages/Report.html" class="nav-link"><i class="fa-solid fa-chart-simple"></i> Reports</a>
+                </li>
+            
+                <li><a href="/pages/materials.html" class="nav-link"><i class="fa fa-box"></i> Materials</a></li>
+            </ul>
+        </div>
+
+
+        <!-- Main -->
+        <div class="main">
+            <div class="action-buttons">
+                <button id="addBtn" class="btn add-btn">
+                    <i class="fa fa-plus"></i> Add
+
+                </button>
+
+                <button id="editBtn" class="btn edit-btn">
+                    <i class="fa fa-pen"></i> Edit
+                </button>
+
+                <button id="deleteBtn" class="btn delete-btn">
+                    <i class="fa fa-trash"></i> Delete
+                </button>
+            </div>
+
+            <div class="top-bar">
+                <div class="search">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search employees...">
+
+                </div>
+
+                <div class="top-icon">
+                    <div class="profile" id="profileBtn">
+                        <img src="/images/Frame 36 (1).svg" alt="Profile" />
+                        <div class="profile-menu" id="profileMenu">
+                            <button id="accountBtn" onclick="window.location.href='/pages/profileform.html'">
+                                Profile
+                            </button>
+                            <hr>
+                            <button id="logoutBtn">Log out</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            <!-- Table -->
+            <div class="Table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th><span class="th-text">Name</span> </th>
+                            <th><span class="th-text">Email</span> </th>
+                            <th><span class="th-text">Phone</span> </th>
+                            <th><span class="th-text">Address</span></th>
+                            <th><span class="th-text">warehouse</span> </th>
+                            <th><span class="th-text">Attendance</span></th>
+
+                            <th><span class="th-text">departure</th>
+                            <th><span class="th-text">Status</span> </th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTable"> </tbody>
+                </table>
+
+                <div id="addModal" class="modal">
+
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <div class="modal-header">
+                            <img src="/images/Frame 36 (1).svg" alt="Profile" />
+                            <h2 class="profile-title">Add Employee</h2>
+                        </div>
+                        <form id="addEmployeeForm" class="profileForm">
+                            <div class="grid">
+
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="firstName">
+                                    <div class="message"></div>
+
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="lastName">
+                                    <div class="message"></div>
+
+                                </div>
+                                <input type="hidden" class="userId">
+
+                                <div class="form-group full">
+                                    <label>Email </label>
+                                    <input type="email" id="email">
+                                    <div class="message"></div>
+
+                                </div>
+
+                                <div class="form-group full">
+                                    <label> Phone </label>
+                                    <input type=" text" id="phone">
+                                    <div class="message"></div>
+                                </div>
+
+                                <div class="form-group full">
+                                    <label>Warehouse</label>
+                                    <select id="warehouse" class="dropdown">
+                                        <option value="">Select Warehouse</option>
+                                        <option value="1">Warehouse 1</option>
+                                        <option value="2">Warehouse 2</option>
+                                    </select>
+                                    <div class="message"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label> passward </label>
+                                    <span class="toggle-password" onclick="togglePassword('password', this)">
+                                        <i class="fa-solid fa-eye-slash"></i>
+
+                                    </span>
+                                    <input type="password" id="password">
+
+                                </div>
+
+                                <div class="form-group ">
+                                    <label>Confirm Password </label>
+                                    <span class="toggle-conpassword" onclick="togglePassword('confirmPassword', this)">
+                                        <i class="fa-solid fa-eye-slash"></i>
+                                    </span>
+                                    <input type="password" id="confirmPassword">
+                                    <div class="message"></div>
+
+                                </div>
+
+                                <div class="btns">
+                                    <button type="button" id="saveBtn" class="save-btn">Add</button>
+
+                                </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+            <!-- مودال Edit -->
+            <div id="editModal" class="modal">
+                <div class="modal-content">
+
+                    <span class="close">&times;</span>
+
+                    <div class="modal-header">
+                        <img src="/images/Frame 36 (1).svg" alt="Profile" />
+                        <h2 class="profile-title">Edit Employee</h2>
+                    </div>
+
+                    <form id="editForm" class="profileForm">
+                        <div class="grid">
+
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="editfirstName">
+                                <div class="message"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="editlastName">
+                                <div class="message"></div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Email</label>
+                                <input type="email" id="editemail" disabled>
+                                <div class="message"></div>
+                            </div>
+
+                            <input type="hidden" class="empId">
+
+                            <div class="form-group full">
+                                <label>Phone</label>
+                                <input type="text" id="editphone">
+                                <div class="message"></div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>address</label>
+                                <input type="text" id="editaddress">
+                                <div class="message"></div>
+                            </div>
+
+                            <div class="btns">
+                                <button type="submit" id="editSaveBtn" class="save-btn">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <div id="success-msg" class="message success"></div>
+            <div id="error-msg" class="message error"></div>
+<script>
+    function goToProfile() {
+        window.location.href = "/pages/profileform.html";
+    }
+</script>
+            <script src="../js/EMPADMIVN.js"></script>
+</body>
+
+</html>

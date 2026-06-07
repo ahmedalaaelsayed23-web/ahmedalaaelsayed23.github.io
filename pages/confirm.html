@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Message</title>
+    <!-- Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/images/390458c0-65ef-412b-8c09-eda643a5ec96.png">
+
+    </head>
+    <style>
+        * {
+             margin: 0;
+             padding: 0;
+             box-sizing: border-box;
+             font-family:'Nunito', sans-serif;
+          }
+
+      body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+      .success-container {
+           width: 400px;
+           height: 450px;
+           text-align: center;
+           padding: 30px;
+           background: #fff;
+           border-radius: 20px;
+           box-shadow:  0 0 35px rgba(0,0,0,0.20);
+           opacity: 0;
+           transform: translateY(70px);
+          animation: slideUp 0.8s ease-out forwards;
+            
+         }
+      .circle {
+           width: 140px;
+           height: 140px;
+           background: #a8f8a2;
+           border-radius: 60%;
+           display: flex;
+           align-items: center;
+          justify-content: center;
+          margin: 0 auto 20px;
+          position: relative;
+}
+
+      .circle::before {
+         content: "";
+         width: 85px;
+         height: 85px;
+         background: #b9fcb4;
+         border-radius: 50%;
+         position: absolute;
+}
+
+  .check i  {
+       width: 55px;
+       height: 55px;
+       border-radius: 50%;
+       color: white;
+       font-size: 35px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+      position: relative;
+      z-index: 1;
+  }
+
+      h2 {
+        color: #2f7d32;
+        margin-bottom: 8px;
+        font-size: 30px;
+        font-weight: bold;
+        
+      }
+
+      .main-text {
+        color: #ACACAC;
+        font-size: 14px;
+      }
+
+      .sub-text {
+        color: #aaa;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      body.fade-out{
+    opacity:0;
+    transition:0.5s ease-in-out;
+}
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+
+    </style>
+    
+    <body>
+    <div class="success-container">
+           <div class="circle">
+             <div class="check"><i class="fa-regular fa-circle-check"></i></div>
+            </div>
+
+       <h2>Congratulations!</h2>
+       <p class="main-text">Password Reset Successful!</p>
+      <p class="sub-text">You'll be redirected to the login screen now</p>
+</div>
+
+<script>
+  setTimeout(() => {
+
+    document.body.classList.add("fade-out");
+
+    setTimeout(() => {
+      window.location.href = "../sigin.html";
+
+    }, 500);
+
+  }, 2000);
+</script>
+
+</body>

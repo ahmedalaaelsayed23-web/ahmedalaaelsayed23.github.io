@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renova Dashboard</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="icon" type="image/png" href="/images/390458c0-65ef-412b-8c09-eda643a5ec96.png">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+
+    <style>
+* {
+    font-family: Arial, sans-serif;
+}
+
+body {
+     display: flex;
+     min-height: 100vh;
+     background: #f7f7f7;
+     font-family: Arial, sans-serif;
+     color: #2E7D32;
+     margin: 0;
+     padding: 0;
+     font-size: 12px;
+}
+        /* Sidebar */
+.sidebar {
+            width: 210px;
+            background: #ffffff;
+            padding: 17px 15px;
+}
+.sidebar .left img {
+            width: 200px;
+            height: 90px;
+            display: block;
+}
+
+.sidebar ul {
+            list-style: none;
+            padding: 0;
+}
+
+.sidebar li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+.sidebar li i {
+    color: black;
+}
+.sidebar-menu li a {
+    text-decoration: none;
+    color: #2e7d32;
+    font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 15px;
+
+    border-radius: 20px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.sidebar-menu li a:hover {
+    background: #A8E6A3;
+}
+
+.sidebar-menu li a.active {
+    background: #A8E6A3;
+}
+
+        /* Main content */
+.main {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+            
+}
+
+.welcome {
+    font-size: 20px;
+    margin: 10px;
+    opacity: 0;
+    transform: translateY(-20px);
+
+    animation: fadeSlide 4s ease forwards;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+p.welcome {
+            display: block;
+            text-align: left;
+            margin: 10px 0;
+            font-size: 20px;
+}
+
+.mat {
+            font-size: 23px;
+            margin: 10px;
+            margin-top: 36px;
+            background: #ffffff;
+            padding: 15px 25px;
+            width: 200px;
+            border-radius: 15px;
+            box-shadow: 0px 15px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+}
+
+.mat::after {
+            display: block;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-top: 8px;
+}
+
+        /* top-bar */
+.top-bar {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+}
+.top-bar i {
+            color: #030303;
+            cursor: pointer;
+}
+.profile img {
+            width: 40px;
+}
+        /* Donut Chart */
+.chart-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 300px;
+            height: 300px;
+            margin-left: 80px;
+            margin-bottom: 30px;
+             cursor: pointer;
+
+}
+
+.chart-wrapper canvas {
+            width: 98% !important;
+            height: 98% !important;
+}
+
+.chart-legend {
+            display: flex;
+            gap: 10px;
+            font-size: 9px;
+            margin-left: 26px;
+            margin-top: 30px;
+            justify-content: center;
+            margin-bottom: 20px;
+}
+
+.chart-legend div {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #2c2b2b;
+            font-size: 10px;
+}
+
+.chart-legend span {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+}
+.unit {
+            margin-left: 390px;
+            font-size: 11px;
+            color: #777676;
+            gap: 4px;
+}
+
+.legend-can {background-color: #FF8A65;}
+.legend-glass {background-color: #4DB6AC;}
+.legend-plastic {background-color: #6C63FF;}
+.legend-paper {background-color: #A47555;}
+
+        /* Review Cards */
+.reviews {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+}
+        /* .Analysis  */
+.Analysis {
+            font-size: 22px;
+            margin-top: -75px;
+            background: #ffffff;
+            padding: 15px 25px;
+            width: 200px;
+            border-radius: 15px;
+            box-shadow: 0px 15px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+}
+
+.Analysis::after {
+            display: block;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-top: 8px;
+}
+.rview {
+            display: flex;
+            gap: 7px;
+            margin-top: 26px;
+            font-size: 24px;
+}
+.review-card {
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #ccc;
+    width: 115px;
+    height: 120px;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.review-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+.review-card h3 {
+            font-size: 19px;
+            color: #272727;
+}
+.review-card p {
+            font-size: 20px;
+            margin: 19px 0 10px 0;
+            color: black;
+}
+.review-card .stars {
+    font-size: 14px;
+}
+.review-card .stars .fa-solid {
+            color: #FFE923;
+}
+.review-card .stars .fa-regular {
+    color: rgb(133, 130, 130);
+}
+.total {
+            font-size: 20px;
+            margin-top: 45px;
+            background: #ffffff;
+            padding: 50px 20px;
+            width: 300px;
+            height: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 15px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            cursor: pointer;
+}
+.total::after {
+            display: block;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-top: 8px;
+}
+
+p {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+            margin-top: -40px;
+            margin-right: 300px;
+            text-align: center;
+}
+
+.arrow {
+            font-size: 14px;
+}
+table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 15px;
+            cursor: pointer;
+}
+
+th {
+            background: #8ad68a;
+            color: #1b1b1b;
+            font-size: 14px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 6px 12px;
+            text-align: center;
+            border-bottom: 1px solid #d4d3d3;
+            font-size: 14px;
+            color: #333;
+        }
+
+        tbody tr:hover {
+            background: #dfdfdf;
+            transition: 0.2s;
+            transform: translateY(-1px);
+            background: #dfdfdf;
+            position: relative;
+            z-index: 1;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f3f3f3;
+        }
+
+        .tables-container {
+            display: flex;
+            flex-wrap: nowrap;
+            width: 100%;
+            gap: 9px;
+        }
+
+        .flex-col {
+            min-width: 290px;
+        }
+
+        th img {
+            cursor: pointer;
+            color: #0a0a0a;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+        }
+
+        th i {
+            cursor: pointer;
+            color: #000000;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+        }
+
+        th .th-text {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .table-wrapper {
+            flex: 1;
+        }
+
+        .Recycling {
+            font-size: 23px;
+            margin: 15px;
+            margin-top: 40px;
+            background: #ffffff;
+            padding: 16px 20px;
+            width: 200px;
+            border-radius: 17px;
+            box-shadow: 0px 15px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .Recycling::after {
+            display: block;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-top: 30px;
+        }
+
+        .status {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px;
+            height: 30px;
+            border-radius: 20px;
+            color: #fcfcfc;
+            font-size: 17px;
+        }
+
+        .Employee {
+            font-size: 23px;
+            margin: 50px -20;
+            background: #ffffff;
+            padding: 15px 20px;
+            width: 200px;
+            border-radius: 17px;
+            box-shadow: 0px 15px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            color: #2E7D32;
+        }
+
+        .table-wrapper.employee {
+            margin: 0px;
+            margin-top: 40px;
+        }
+
+        .fail {
+            background-color: #0b9912af;
+        }
+
+        .done {
+            background-color: #649014;
+        }
+
+        .success {
+            background-color: #0b9912af;
+        }
+
+        .break {
+            background-color: #fda516;
+        }
+
+        .shift {
+            background-color: #07a00faf;
+        }
+
+        .absent {
+            background-color: #f3261b;
+        }
+
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+            gap: 30px;
+        }
+
+        .section {
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.7s ease-out;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* profile */
+        .profile {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile img {
+            width: 50px;
+            cursor: pointer;
+            transition: transform 1s ease;
+        }
+
+        /* hover */
+        .profile img:hover {
+            transform: scale(1.5);
+        }
+
+        /* click */
+        .profile img:active {
+            transform: scale(1.5);
+        }
+
+        .profile-menu {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: 210px;
+            background: #f8f8f8;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 5px 17px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-menu hr {
+            border: none;
+            height: 1px;
+            background: #979696;
+            margin: 5px 15px;
+        }
+
+        .profile-menu::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            border-width: 0 10px 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent #EAEAEA transparent;
+        }
+
+        .profile-menu button {
+            border: none;
+            background: none;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        #accountBtn {
+            color: #4A90E2;
+        }
+
+        #logoutBtn {
+            color: #E35D5D;
+        }
+
+        .profile-menu button:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 50px;
+            width: 690px;
+            height: 550px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 30px;
+            position: absolute;
+            right: 10px;
+            left: 290px;
+            top: 7px;
+            flex-direction: row;
+            color: #292323;
+        }
+
+        .modal-header img {
+            width: 350px;
+            ;
+            height: 150px;
+            border-radius: 50%;
+            position: absolute;
+            right: 80px;
+            left: 400px;
+            top: 250px;
+            transform: translateY(-50%);
+
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        .profileForm {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 80px;
+            margin-right: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            width: 60%;
+            margin-left: 40px;
+            margin-right: auto;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #444;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #ddd6d6;
+            border-radius: 20px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            border-color: #2f8d34;
+            outline: none;
+            background-color: #f9fff9;
+
+        }
+
+        .form-group input:disabled {
+            background-color: #f5f5f5;
+            color: #414040;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        .edit-btn {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            width: 80px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            margin: 0;
+        }
+
+        .edit-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 25px;
+            width: 180px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 14px;
+            margin-right: 15px;
+        }
+
+        .save-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-5px);
+        }
+
+        .Change-btn {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 25px;
+            width: 180px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 14px;
+            /
+        }
+
+        .Change-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-5px);
+        }
+
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 40%;
+            transform: translateX(-50%) translateY(-50px);
+            background: #2E7D32;
+            color: #fff;
+            padding: 18px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.9s ease;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-box.success {
+            background-color: #28a745;
+        }
+
+        .message-box.error {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+            <div class="left">
+                <img src="/images/WhatsApp Image 2025-12-09 at 12.21.19 AM.jpeg" alt="">
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/pages/dashboard.html" class="nav-link"><i class="fa fa-home"></i> Home</a></li>
+            
+                <li><a href="/pages/Analysisrev.html" class="nav-link"><i class="fa-solid fa-file-arrow-down"></i> Reviews</a></li>
+            
+                <li ><a href="/pages/recycling.html" class="nav-link"><i class="fa fa-right-left"></i> Recycling
+                        Process</a></li>
+            
+                <li><a href="/pages/Employee.html" class="nav-link"><i class="fa fa-users"></i> Employee</a></li>
+            
+                <li><a href="/pages/Report.html" class="nav-link"><i class="fa-solid fa-chart-simple"></i> Reports</a></li>
+            
+                <li><a href="/pages/materials.html" class="nav-link"><i class="fa fa-box"></i> Materials</a></li>
+            </ul>
+            
+            </div>
+    <!-- Main content -->
+    <div class="main">
+        <p class="welcome">
+            Welcome,
+            <span id="userName">User</span>
+            <span>| Admin </span>
+
+        </p>
+        <div class="mat">Materials</div>
+        <div class="unit">Unit: kilo</div>
+
+        <div class="top-bar">
+            <div class="profile" id="profileBtn">
+                <img src="/images/Frame 36 (1).svg" alt="Profile" />
+                <div class="profile-menu" id="profileMenu">
+                    <button id="accountBtn">Profile</button>
+                    <hr>
+                    <button id="logoutBtn" onclick="logout()">Log out</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-row">
+            <!-- Materials Section -->
+            <div class="flex-col section">
+                <div class="chart-wrapper">
+
+                    <!-- Legend فوق الرسم البياني -->
+                    <div class="chart-legend">
+                        <div>
+                            <span class="legend-can"></span>can
+                        </div>
+                        <div>
+                            <span class="legend-glass"></span> Glass
+                        </div>
+                        <div>
+                            <span class="legend-plastic"></span> Plastic
+                        </div>
+                        <div>
+                            <span class="legend-paper"></span> Paper
+                        </div>
+                    </div>
+
+                    <div style="width:300px; height:300px;">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Analysis -->
+            <div class="flex-col section">
+                <div class="Analysis">Customer Analysis</div>
+                <div class="rview">Reviews</div>
+                <div class="reviews">
+
+                    <div class="review-card">
+                        <h3>1 Star</h3>
+                        <p id="oneStar">0</p>
+                        <div class="stars" id="oneStarStars"> </div>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>2 Star</h3>
+                        <p id="twoStar">0</p>
+                        <div class="stars" id="twoStarStars"> </div>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>3 Star</h3>
+                        <p id="threeStar">0</p>
+                        <div class="stars" id="threeStarStars"> </div>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>4Star</h3>
+                        <p id="fourStar">0</p>
+                        <div class="stars" id="fourStarStars"> </div>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>5 Star</h3>
+                        <p id="fiveStar">0</p>
+                        <div class="stars" id="fiveStarStars"> </div>
+                    </div>
+                </div>
+
+                <div class="total">Total Recycling Process</div>
+                <p id="totalRecycling" style="font-size: 22px;">0</p>
+            </div>
+        </div>
+
+
+        <!-- Recycling Process Table -->
+        <div class="tables-container section">
+            <div class="table-wrapper">
+                <div class="Recycling">Recycling Process</div>
+                <table>
+                    <tr>
+                        <th>ID </th>
+                        <th>Amount </th>
+                        <th>Points </th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th> 
+                    </tr>
+                    </thead>
+                    <tbody id="processTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper employee">
+                <div class="Employee">Employee</div>
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th><span class="th-text">Name</span></th>
+                            <th><span class="th-text">Email</span> </th>
+                            <th><span class="th-text">Address</span> </th>
+                            <th><span class="th-text">Status</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody">         
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="profileModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <div class="modal-header">
+                        <img src="/images/Frame 36 (1).svg" alt="Profile" />
+                        <h2>User Profile</h2>
+                        <button type="button" id="Editbtn" class="edit-btn">Edit</button>
+                    </div>
+
+                    <form id="profileForm" class="profileForm">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName">
+                        </div>
+                        <input type="hidden" class="userId">
+
+                        <div class="form-group">
+                            <label>Email </label>
+                            <input type="email" id="email" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="address">
+                        </div>
+                        <div class="form-group">
+                            <label> Phone </label>
+                            <input type=" text" id="phone">
+                        </div>
+                        <div class="btns">
+                            <button type="button" id="saveBtn" class="save-btn">Save Changes</button>
+                            <button type="button" id="ChangeBtn" class="Change-btn"
+                                onclick="window.location.href='ForPassword.html'">
+                                Change passward</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="messageBox" class="message-box"></div>
+            </div>
+            <script>
+                window.addEventListener("load", () => {
+
+                    const sections = document.querySelectorAll(".section");
+
+                    sections.forEach((sec, index) => {
+                        setTimeout(() => {
+                            sec.classList.add("show");
+                        }, index * 500);
+                    });
+
+                });
+                const links = document.querySelectorAll(".nav-link");
+
+                links.forEach(link => {
+                    if (link.href === window.location.href) {
+                        link.classList.add("active");
+                    }
+                });
+            </script>
+            <script src="../js/profile.js"></script>
+            <script src="../js/auth.js"></script>
+             <script src="../js/pp.js"></script>
+</body>
+
+</html>

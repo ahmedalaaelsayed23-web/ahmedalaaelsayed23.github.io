@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="icon" type="image/png" href="/images/390458c0-65ef-412b-8c09-eda643a5ec96.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+.card {
+            width: 650px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            text-align: center;
+            margin-top: 10px;
+}
+.card img {
+           width: 350px;
+            height: 150px;
+            border-radius: 50%;
+            position: absolute;
+            right: 80px;
+            left: 390px;
+            top: 250px;
+            transform: translateY(-50%);
+}
+h2 {
+            color: #2E7D32;
+            margin-top: 5px;
+}
+
+.edit-btn {
+                background: #2E7D32;
+            color: white;
+            border: none;
+            width: 90px;
+            height: 35px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            margin: 0;
+}
+ .edit-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .field {
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        label {
+            font-size: 13px;
+            color: #444;
+        }
+
+        input {
+            width: 60%;
+            padding: 10px;
+            margin-top: 9px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            display: block;       
+}
+
+        input:disabled {
+            background: #eee;
+        }
+
+        .btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+          display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+}
+.save {
+          background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 17px 20px;
+            border-radius: 25px;
+            width: 190px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 14px;
+            margin-right: 15px;
+}
+
+        .save:hover {
+            background: #1b5e20;
+            transform: translateY(-5px);
+        }
+
+    .change {
+            background: #1b5e20;
+            color: white;
+            border: none;
+           padding: 17px 20px;
+            border-radius: 25px;
+            width: 190px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 14px;
+        }
+ .change:hover {
+            background: #1b5e20;
+            transform: translateY(-5px);
+        }
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 40%;
+            transform: translateX(-50%) translateY(-50px);
+            background: #2E7D32;
+            color: #fff;
+            padding: 18px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.9s ease;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-box.success {
+            background-color: #28a745;
+        }
+
+        .message-box.error {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <button class="edit-btn" onclick="edit()">Edit</button>
+
+        <img src="/images/Frame 36 (1).svg">
+
+        <h2>User Profile</h2>
+
+        <div class="field">
+            <label>First Name</label>
+            <input id="firstName" disabled>
+        </div>
+
+        <div class="field">
+            <label>Last Name</label>
+            <input id="lastName" disabled>
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input id="email" disabled>
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <input id="address" disabled>
+        </div>
+
+        <div class="field">
+            <label>Phone</label>
+            <input id="phone" disabled>
+        </div>
+
+        <div class="btns">
+<button class="save" id="saveBtn" onclick="save()">Save</button>
+            <button type="button" id="ChangeBtn" class="change" onclick="window.location.href='ForPassword.html'">
+                Change passward</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+    </div>
+
+    <script>
+        const inputIds = ["firstName", "lastName", "email", "address", "phone"];
+
+        function showMessage(msg, type = "success") {
+            const box = document.getElementById("messageBox");
+            box.textContent = msg;
+            box.className = `message-box show ${type}`;
+
+            setTimeout(() => box.classList.remove("show"), 3000);
+        }
+
+        function setInputsDisabled(state) {
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === "email") el.disabled = true;
+                else el.disabled = state;
+            });
+        }
+
+        async function loadProfile() {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                window.location.href = "/sigin.html";
+                return;
+            }
+
+            try {
+                const res = await fetch("https://renova.runasp.net/api/Account/profile", {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                if (!res.ok) throw new Error("API Error");
+
+                const data = await res.json();
+
+                document.getElementById("firstName").value = data.First_Name || "";
+                document.getElementById("lastName").value = data.Last_Name || "";
+                document.getElementById("email").value = data.Email || "";
+                document.getElementById("address").value = data.Address || "";
+                document.getElementById("phone").value = data.Phone || "";
+
+                // save fallback
+                localStorage.setItem("userFirstName", data.First_Name || "");
+                localStorage.setItem("userLastName", data.Last_Name || "");
+                localStorage.setItem("email", data.Email || "");
+                localStorage.setItem("address", data.Address || "");
+                localStorage.setItem("phone", data.Phone || "");
+
+            } catch (err) {
+                console.log(err);
+
+                document.getElementById("firstName").value = localStorage.getItem("userFirstName") || "";
+                document.getElementById("lastName").value = localStorage.getItem("userLastName") || "";
+                document.getElementById("email").value = localStorage.getItem("email") || "";
+                document.getElementById("address").value = localStorage.getItem("address") || "";
+                document.getElementById("phone").value = localStorage.getItem("phone") || "";
+
+                
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            setInputsDisabled(true);
+            loadProfile();
+        });
+
+      
+       function edit() {
+            setInputsDisabled(false);
+            document.getElementById("changeBtn").style.display = "block";
+        }
+
+      const saveBtn = document.getElementById("saveBtn");
+
+        function showMessage(msg, type = "success") {
+            const box = document.getElementById("msg"); 
+            box.className = `message-box show ${type}`;
+
+            setTimeout(() => box.classList.remove("show"), 3000);
+        }
+
+        saveBtn.addEventListener("click", async () => {
+            const token = localStorage.getItem("token");
+            const userId = localStorage.getItem("userId");
+
+            if (!token || !userId) {
+                showMessage("❌ Incomplete login details!", "error");
+                return;
+            }
+
+            const body = {
+                First_Name: document.getElementById("firstName").value.trim(),
+                Last_Name: document.getElementById("lastName").value.trim(),
+                Email: document.getElementById("email").value.trim(),
+                Address: document.getElementById("address").value.trim(),
+                Phone: document.getElementById("phone").value.trim()
+            };
+
+            saveBtn.textContent = "Saving...";
+            saveBtn.disabled = true;
+
+            try {
+                const res = await fetch(`https://renova.runasp.net/api/Account/edit-profile/${userId}`, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (res.ok) {
+                    localStorage.setItem("userFirstName", body.First_Name);
+                    localStorage.setItem("userLastName", body.Last_Name);
+                    localStorage.setItem("email", body.Email);
+                    localStorage.setItem("address", body.Address);
+                    localStorage.setItem("phone", body.Phone);
+
+                    showMessage("✅ Edit successfully!");
+
+                    setInputsDisabled(true);
+
+                   
+                    setTimeout(() => {
+                        window.history.back();
+                    }, 2000);
+
+                } else {
+                    const txt = await res.text();
+                    showMessage("❌ Save failed: " + txt, "error");
+                }
+
+            } catch (err) {
+                console.error(err);
+                showMessage("❌ Server connection error.", "error");
+            } finally {
+                saveBtn.textContent = "Save";
+                saveBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

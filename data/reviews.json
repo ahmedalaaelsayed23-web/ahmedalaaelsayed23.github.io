@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Samir",
+        "email": "Samir@gmail.com",
+        "rating": 5,
+        "comment": "Lorem ipsum dolor sit amet consectetur. Aliquam elit vel vestibulum sit odio erat mauris risus id.",
+        "time": "1 min"
+    },
+    {
+        "name": "Samir",
+        "email": "Samir@gmail.com",
+        "rating": 1,
+        "comment": "Lorem ipsum dolor sit amet consectetur. Aliquam elit vel vestibulum sit odio erat mauris risus id.",
+        "time": "2 min"
+    },
+    {
+        "name": "Samir",
+        "email": "Samir@gmail.com",
+        "rating": 2,
+        "comment": "Lorem ipsum dolor sit amet consectetur. Aliquam elit vel vestibulum sit odio erat mauris risus id.",
+        "time": "3 min"
+    },
+    {
+        "name": "Samir",
+        "email": "Samir@gmail.com",
+        "rating": 4,
+        "comment": "Lorem ipsum dolor sit amet consectetur. Aliquam elit vel vestibulum sit odio erat mauris risus id.",
+        "time": "2 min"
+    }
+]

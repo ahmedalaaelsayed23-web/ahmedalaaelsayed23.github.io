@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>otp</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@200;300;400;500;600;700;800&#038;display=swap"
+        rel="stylesheet">>
+
+    <title>Renova - OTP</title>
+    <link rel="stylesheet" href="/css/otp.css">
+    <link rel="icon" type="image/png" href="/images/390458c0-65ef-412b-8c09-eda643a5ec96.png">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #3c8c5f;
+            --text-color: #333;
+            --secondary-text-color: #666;
+            --border-color: #ccc;
+            --background-color: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f7f9fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .left {
+            width: 50%;
+            background: #f7f9fb;
+            padding: 100px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2b6a3a;
+            font-size: 32px;
+            font-family: 'Nunito', sans-serif;
+            text-align: center;
+        }
+
+        .sub {
+            color: #3c8c5f;
+            font-size: 20px;
+            font-weight: 30px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .second {
+            font-size: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ACACAC;
+        }
+
+        .otp-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .otp-box input {
+            width: 40px;
+            height: 50px;
+            text-align: center;
+            border: 2px solid #cfe8d5;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .otp-box input:focus {
+            border-color: #4fb86a;
+        }
+
+        .resend {
+            font-size: 13px;
+            color: #ACACAC;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .resend span {
+            color: #4fb86a;
+            display: block;
+            font-weight: bold;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #A8E6A3;
+            border: none;
+            color: #2E7D32;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #82d17e;
+        }
+
+        a {
+            color: #2E7D32;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Error / Success message */
+        .otp-message {
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 18px;
+            font-weight: 600;
+        }
+
+        .otp-message.error {
+            color: #D32F2F;
+        }
+
+        .otp-message.success {
+            color: #2E7D32;
+        }
+
+        /* Resend clickable */
+        .resend-link {
+            cursor: pointer;
+            color: #4fb86a;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .resend-link.disabled {
+            pointer-events: none;
+            color: #ACACAC;
+            text-decoration: none;
+        }
+
+        /* Right Image */
+        .right-box {
+            width: 60%;
+            height: 50%;
+            text-align: center;
+        }
+
+        .right-box img {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Responsive */
+        @media (max-width:900px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .left-box,
+            .right-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <h1>Forget Password?</h1>
+            <p class="sub"> Verify </p>
+            <p class="second">Enter The Code Sent To Your Email</p>
+
+            <div class="otp-box">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+            </div>
+
+            <p class="resend">
+                Did not receive the code?
+                <span id="resend-timer">Resend code in <span id="countdown">45</span> seconds</span>
+                <span id="resend-link" class="resend-link disabled" style="display:none;" onclick="resendCode()">Resend
+                    Code</span>
+            </p>
+
+            <div class="otp-message" id="otp-message"></div>
+
+            <button class="btn" id="verifyOtpBtn">Verify</button>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-box">
+            <img src="/images/pana.svg" alt="">
+        </div>
+    </div>
+
+    <script src="../js/otp.js"></script>
+    
+</body>
+
+</html>

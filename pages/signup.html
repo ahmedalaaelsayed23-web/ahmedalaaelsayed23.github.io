@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <title>Renova - Sign Up</title>
+        <link rel="stylesheet" href="/css/signup.css">
+    
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+       font-family: 'Nunito', sans-serif;
+        }
+
+    body {
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+.wrapper {
+     width: 85%;
+     max-width: 1110px;
+     display: flex;
+     justify-content: space-between;
+     padding: 20px;
+        }
+    /* LEFT SIDE */
+.form-container {
+    width: 80%;   
+    background: #fff; 
+    padding: 40px;    /* مسافة داخلية */
+    border-radius: 20px; /* حواف مدورة */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2)
+ }
+.form-container img {
+    width: 250px;
+    display: block;      
+    margin-left:23%;
+} 
+ h2 {
+     font-size: 50px;
+     color: #6EA470;
+     margin-bottom: 10px;
+     text-align: center;
+}
+
+.subtitle {
+    color: #C4C4C4;
+    margin-left:25px ;
+    text-align: center;
+}
+
+.row {
+     display: flex;
+     gap: 10px;
+        
+}
+         
+.input-box {
+  position: relative; /* عشان الأيقونات absolute جوهها تتثبت */
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px 40px 10px 40px; /* padding-left:40px للأيقونة اليسار، padding-right:40px للعين */
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 18px;
+  outline: none;
+}
+
+.input-box i {
+  position: absolute;
+  left: 12px;
+  top: 35%;
+  transform: translateY(-50%);
+  width: 20px;          /* مساحة ثابتة */
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #000000;
+  font-size: 18px;
+}
+
+.input-box input::placeholder {
+    color: #2E7D32 !important;  /* change color */
+    opacity: 1;            /*  عشان متبقاش باهتة */
+}
+
+ .toggle-password {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.toggle-password i {
+  width: 18px;
+  height: 18px;
+  top:10%;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+ }
+.btn {
+     width: 100%;
+     padding: 14px;
+     border: none;
+     background: #A8E6A3;
+     color: #2E7D32;
+     font-size: 20px;
+     border-radius: 25px;
+     display: block;
+     cursor: pointer;
+   }
+.btn:hover {
+    background-color: #82d17e;
+ }
+p {
+    color: #C4C4C4;
+ }
+ p a {
+     color: #2E7D32;
+     font-weight: bold;
+     text-decoration: none;
+ }
+
+    /* RIGHT SIDE */
+.right-box{
+    width: 90%;
+    text-align: center;
+ }
+
+    .right-box img {
+        width: 100%;
+    }
+    
+.message {
+  font-size: 14px;
+  margin-top: 3px;
+  height: 18px;      /* 👈 أهم سطر */
+  display: block;    /* خليها موجودة دايمًا */
+  visibility: hidden;
+}
+
+.message.error {
+  color: #D32F2F;
+  visibility: visible;
+}
+
+.message.success {
+  color: #2E7D32;
+  visibility: visible;
+}
+
+.success-message {
+  position: fixed; /* يثبت فوق كل شيء */
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50px); /* فوق الشاشة قبل ظهورها */
+  background: #2E7D32;
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.6s ease;
+}
+
+
+.input-box .message.error,
+.input-box .message.success {
+  visibility: visible;
+  opacity: 1;
+}
+.success-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(50%);
+}
+
+</style>      
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- LEFT SIDE (FORM) -->
+        <div class="form-container">
+            <div class="success-message" id="success-msg">Sign up completed successfully!</div>
+            <img src="/images/WhatsApp Image 2025-12-09 at 12.21.19 AM.jpeg" alt="">
+    
+            <h2>Sign Up</h2>
+            <p class="subtitle">Enter Your Credentials To Access Your Account</p>
+    
+            <div class="row">
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input class="fName"  type="text" placeholder="First Name">
+                    <div class="message" id="fname-msg"></div>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input class="lName" type="text" placeholder="Last Name">
+                      <div class="message" id="lname-msg"></div>
+                </div>
+            </div>
+    
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input class="email" type="email" placeholder="Email">
+                <div class="message" id="email-msg"></div>
+                
+            </div>
+    
+            <div class="input-box">
+                <i class="fa-solid fa-mobile"></i>
+                <input class="phoneNumber" type="tel" placeholder="Phone ">
+                <div class="message" id="phone-msg"></div>
+                
+            </div>
+    
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                 <input id="password" class="pass" type="password" placeholder="Password">
+                <span class="toggle-password" onclick="togglePassword('password', this)">
+                    <i class="fa-solid fa-eye-slash"></i>
+
+                </span>
+                <div class="message" id="password-msg"></div>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input id="confirmpass" class="confirmpass" type="password" placeholder="Confirm Password">
+                <span class="toggle-password" onclick="togglePassword('confirmpass', this)">
+              <i class="fa-solid fa-eye-slash"></i>
+                </span>
+                <div class="message" id="confirmpass-msg"></div>
+            </div>
+    
+            <button class="btn">Sign up</button>
+          <p>
+            Already Have An Account? <a href="/sigin.html">log In</a>
+       </p>
+        </div>
+
+        <!-- RIGHT SIDE IMAGE -->
+        <div class="right-box">
+        <img src="/images/rafiki.svg" alt="">
+    </div>
+    </div>
+    <!-- الداتا بيز والعين  -->
+    <script src="../js/signup.js"> </script>
+
+   
+   <script>
+    
+    function togglePassword(inputId, iconWrapper) {
+        const input = document.getElementById(inputId);
+        const icon = iconWrapper.querySelector("i");
+
+        if (!input) return;
+        if (input.type === "password") {
+            // الباسورد كان مخفي → خليه ظاهر
+            input.type = "text";
+            // العين تبقى مفتوحة
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        } else {
+            // الباسورد كان ظاهر → خليه مخفي
+            input.type = "password";
+            // العين تبقى مقفولة
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        }
+    }
+
+
+
+</script>
+
+</body>
+
+</html>
